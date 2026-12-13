@@ -35,7 +35,21 @@ frame:SetScript("OnUpdate", function(self, elapsed)
     elapsedTotal = elapsedTotal + elapsed
     if elapsedTotal < 0.05 then return end
     elapsedTotal = 0
-    local speed = math.floor((GetUnitSpeed("player") or 0) / 7 * 100 + 0.5)
+    local ok, speed = pcall(function()
+        local raw = GetUnitSpeed("player")
+        if issecretvalue and issecretvalue(raw) then return nil end
+        if type(raw) ~= "number" then return nil end
+        return math.floor(raw / 7 * 100 + 0.5)
+    end)
+    if not ok or speed == nil then
+        if lastSpeed ~= nil then
+            text:SetText("--%")
+            lastSpeed = nil
+        else
+            text:SetText("--%")
+        end
+        return
+    end
     if speed ~= lastSpeed then
         text:SetText(speed .. "%")
         lastSpeed = speed
