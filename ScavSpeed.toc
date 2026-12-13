@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: ScavSpeed
+## Notes: Displays current movement speed as a percentage.
+## Version: 1.0.0
+## SavedVariablesPerCharacter: ScavSpeedDB
+ScavSpeed.lua
